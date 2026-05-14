@@ -98,6 +98,11 @@ p {
   color: #333;
 }
 
+#btn-retry {
+  background-color: #8cc6ff;
+  color: #fff;
+}
+
 /* Game Header */
 .game-header {
   display: flex;
