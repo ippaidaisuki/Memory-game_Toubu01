@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>神経衰弱</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+
+<body>
+  <div id="app">
+    <!-- タイトル・レベル選択画面 -->
+    <div id="start-screen" class="screen active">
+      <h1>Memory Match</h1>
+      <p>〜神経衰弱〜</p>
+      <p>レベルを選択してゲームを開始してください</p>
+      <div class="level-buttons">
+        <button class="btn btn-easy" data-level="easy">初級 (4×4)</button>
+        <button class="btn btn-normal" data-level="normal">中級 (6×4)</button>
+        <button class="btn btn-hard" data-level="hard">上級 (6×6)</button>
+      </div>
+    </div>
+
+    <!-- ゲーム画面 -->
+    <div id="game-screen" class="screen">
+      <div class="game-header">
+        <div class="stats">
+          <span id="moves">手数: 0</span>
+          <span id="timer">時間: 0秒</span>
+        </div>
+        <button id="btn-back" class="btn btn-small">戻る</button>
+      </div>
+      <div id="game-board" class="game-board">
+        <!-- カードがここに生成されます -->
+      </div>
+    </div>
+
+    <!-- クリア画面 -->
+    <div id="clear-screen" class="screen">
+      <img src="images/finish.png" alt="Finish" id="finish-image">
+      <h2>Game Clear!</h2>
+      <p id="clear-message"></p>
+      <button id="btn-retry" class="btn">もう一度遊ぶ</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

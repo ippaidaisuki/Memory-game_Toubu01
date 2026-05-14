@@ -1,0 +1,238 @@
+:root {
+  --primary-color: #ffb3ba; /* Pastel Pink */
+  --secondary-color: #bae1ff; /* Pastel Blue */
+  --tertiary-color: #baffc9; /* Pastel Green */
+  --bg-color: #fcfcfc;
+  --text-color: #555;
+  --card-bg: #fff;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+  color: var(--text-color);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#app {
+  width: 100%;
+  max-width: 800px;
+  padding: 20px;
+  text-align: center;
+}
+
+/* Screens */
+.screen {
+  display: none;
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+.screen.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Typography */
+h1 {
+  font-size: 3rem;
+  margin-bottom: 10px;
+  color: #ff9fb4;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+}
+
+h2 {
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+  color: #8cc6ff;
+}
+
+p {
+  margin-bottom: 30px;
+  font-size: 1.2rem;
+}
+
+/* Buttons */
+.btn {
+  border: none;
+  border-radius: 30px;
+  padding: 15px 30px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #fff;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  margin: 10px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn-easy { background-color: var(--tertiary-color); color: #333; }
+.btn-normal { background-color: var(--secondary-color); color: #333; }
+.btn-hard { background-color: var(--primary-color); color: #333; }
+
+.btn-small {
+  padding: 8px 16px;
+  font-size: 1rem;
+  background-color: #ddd;
+  color: #333;
+}
+
+/* Game Header */
+.game-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding: 10px 20px;
+  background-color: rgba(255, 255, 255, 0.7);
+  border-radius: 15px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.stats {
+  display: flex;
+  gap: 20px;
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+/* Game Board */
+.game-board {
+  display: grid;
+  gap: 15px;
+  justify-content: center;
+  perspective: 1000px;
+}
+
+/* Level Specific Grids */
+.game-board.easy {
+  grid-template-columns: repeat(4, 1fr);
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.game-board.normal {
+  grid-template-columns: repeat(6, 1fr);
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.game-board.hard {
+  grid-template-columns: repeat(6, 1fr);
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+/* Card Styles */
+.card {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  position: relative;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transition: transform 0.5s cubic-bezier(0.4, 0.2, 0.2, 1);
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.card:hover {
+  box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+}
+
+.card.flipped, .card.matched {
+  transform: rotateY(180deg);
+  cursor: default;
+}
+
+.card-face {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.card-front, .card-back {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 裏面（最初はこっちが見える。CSSではtransformなしの面） */
+.card-face-back {
+  background-color: var(--card-bg);
+  transform: rotateY(0deg);
+}
+
+/* 表面（めくったときに見える画像） */
+.card-face-front {
+  background-color: var(--card-bg);
+  transform: rotateY(180deg);
+}
+
+/* レスポンシブ */
+@media (max-width: 600px) {
+  #app {
+    padding: 10px;
+  }
+
+  .game-board.easy,
+  .game-board.normal,
+  .game-board.hard {
+    gap: 4px;
+  }
+  
+  .game-board.normal {
+    grid-template-columns: repeat(6, 1fr);
+  }
+
+  .game-board.hard {
+    grid-template-columns: repeat(6, 1fr);
+  }
+  
+  h1 { font-size: 1.8rem; }
+  h2 { font-size: 1.5rem; }
+  p { margin-bottom: 15px; font-size: 1rem; }
+  .btn { padding: 8px 16px; font-size: 0.9rem; margin: 5px; }
+}
+
+/* Finish Image */
+#finish-image {
+  max-width: 300px;
+  width: 100%;
+  height: auto;
+  margin-bottom: 20px;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes popIn {
+  0% { transform: scale(0.5); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
